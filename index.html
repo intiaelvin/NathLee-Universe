@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NathLee Universe</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">NATHLEE<span>♡</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+    </button>
+
+    <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#memories">Memories</a>
+        <a href="#games">Games</a>
+        <a href="#community">Community</a>
+        <a href="#support">Support</a>
+    </nav>
+
+    <a href="#memories" class="nav-button">Explore More ♡</a>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <span class="eyebrow">A LITTLE WORLD OF OUR OWN ✿</span>
+
+            <h1>
+                Welcome to<br>
+                <span>NathLee Universe</span>
+            </h1>
+
+            <p>
+                A little place where memories bloom,
+                happiness grows, and every special moment
+                deserves to be remembered.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#memories" class="primary-button">Explore Our World ♡</a>
+                <a href="#about" class="secondary-button">Discover More</a>
+            </div>
+
+            <div class="hero-note">
+                ✿ Where Green Meets Pink, Every Memory Blooms.
+            </div>
+        </div>
+
+        <div class="hero-decoration">
+            <div class="flower flower-one">✿</div>
+            <div class="flower flower-two">❀</div>
+
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img
+                        src="./New folder/nathlee7.jpg"
+                        alt="Nathan and Gehlee together"
+                        class="hero-photo"
+                    >
+                </div>
+
+                <div class="photo-caption">
+                    Our favorite little corner ♡
+                </div>
+            </div>
+
+            <div class="floating-heart">♡</div>
+            <div class="floating-star">✧</div>
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-story" id="about">
+
+        <div class="about-heading">
+            <span class="section-label">GET TO KNOW THEM</span>
+            <h2>Meet Nathan & Gehlee ♡</h2>
+            <p>Click a picture to discover their story.</p>
+        </div>
+
+        <div class="about-people">
+
+            <div class="about-person" onclick="showPerson('nathan')">
+                <img src="./New folder/nathan1.jpg" alt="Nathan Garcia">
+                <h3>Nathan Garcia 💚</h3>
+            </div>
+
+            <div class="about-person" onclick="showPerson('gehlee')">
+                <img src="./New folder/gehlee1.jpg" alt="Gehlee Dangca">
+                <h3>Gehlee Dangca 💗</h3>
+            </div>
+
+        </div>
+
+        <div class="person-description" id="personDescription">
+            <h3>Choose a picture ♡</h3>
+            <p>Their stories will appear here.</p>
+        </div>
+
+    </section>
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features-section" id="memories">
+
+        <div class="section-heading">
+            <span class="section-label">EXPLORE THE UNIVERSE</span>
+            <h2>Something special awaits.</h2>
+            <p>Discover all the little corners of our world.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <a href="memories.html" class="feature-card">
+                <div class="feature-icon pink">♡</div>
+                <h3>Our Memories</h3>
+                <p>A collection of moments worth keeping forever.</p>
+                <span>Explore Memories →</span>
+            </a>
+
+            <a href="#garden" class="feature-card">
+                <div class="feature-icon green">✿</div>
+                <h3>Dream Garden</h3>
+                <p>Grow flowers and discover special messages.</p>
+                <span>Visit Garden →</span>
+            </a>
+
+            <a href="word-quest/index.html" class="feature-card game-feature" id="games">
+                <div class="feature-icon pink">🔎</div>
+                <h3>NathLee Word Quest</h3>
+                <p>Find hidden words, earn points, and unlock exciting puzzle levels.</p>
+                <span>Play Games →</span>
+            </a>
+
+            <a href="#" class="feature-card">
+                <div class="feature-icon green">▧</div>
+                <h3>Fan Photo Wall</h3>
+                <p>Share and discover beautiful fan moments.</p>
+                <span>View Gallery →</span>
+            </a>
+
+            <a href="#community" class="feature-card">
+                <div class="feature-icon pink">✉</div>
+                <h3>Community</h3>
+                <p>A place for fans to connect and celebrate.</p>
+                <span>Join Community →</span>
+            </a>
+
+            <a href="#support" class="feature-card">
+                <div class="feature-icon green">♡</div>
+                <h3>Support NathLee</h3>
+                <p>Show your support and help our fan community grow.</p>
+                <span>Support Our Project →</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- DREAM GARDEN -->
+
+    <section class="dream-garden" id="garden">
+
+        <div class="garden-heading">
+            <span class="section-label">A LITTLE PLACE OF HAPPINESS</span>
+            <h2>Welcome to the Dream Garden 🌷</h2>
+            <p>Every flower holds a little message. Click one to discover it!</p>
+        </div>
+
+        <div class="garden-flowers">
+
+            <button onclick="showGardenMessage(0)" aria-label="Tulip">
+                🌷
+            </button>
+
+            <button onclick="showGardenMessage(1)" aria-label="Cherry blossom">
+                🌸
+            </button>
+
+            <button onclick="showGardenMessage(2)" aria-label="Sunflower">
+                🌻
+            </button>
+
+            <button onclick="showGardenMessage(3)" aria-label="Rose">
+                🌹
+            </button>
+
+            <button onclick="showGardenMessage(4)" aria-label="Daisy">
+                🌼
+            </button>
+
+        </div>
+
+        <div class="garden-message" id="gardenMessage">
+            <h3>A Little Surprise ♡</h3>
+            <p>Choose a flower to reveal a special message!</p>
+        </div>
+
+    </section>
+
+    <!-- COMMUNITY SECTION -->
+
+    <section class="community-section" id="community">
+
+        <div class="community-heading">
+            <span class="section-label">OUR LITTLE FAN COMMUNITY</span>
+            <h2>Welcome to the NathLee Community ♡</h2>
+            <p>A place where fans can share their love, thoughts, and appreciation.</p>
+        </div>
+
+        <div class="community-container">
+
+            <div class="community-form">
+                <h3>Leave a Message 💌</h3>
+
+                <form id="communityForm">
+
+                    <input
+                        type="text"
+                        id="fanName"
+                        placeholder="Your name"
+                        maxlength="30"
+                        required
+                    >
+
+                    <textarea
+                        id="fanMessage"
+                        placeholder="Write your message for NathLee..."
+                        maxlength="300"
+                        required
+                    ></textarea>
+
+                    <button type="submit">Post Message ♡</button>
+
+                </form>
+
+                <p id="communityStatus"></p>
+            </div>
+
+            <div class="community-wall">
+                <h3>Fan Messages 🌷</h3>
+
+                <div id="communityMessages">
+                    <p>Loading fan messages...</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SUPPORT NATHLEE SECTION -->
+
+    <section class="support-section" id="support">
+
+        <div class="support-heading">
+            <span class="section-label">HELP OUR LITTLE WORLD GROW</span>
+
+            <h2>Support NathLee Universe 💚💗</h2>
+
+            <p>
+                Enjoying our fan-made website?
+                Your support helps us improve the games,
+                maintain the website, and create more features
+                for our fan community.
+            </p>
+        </div>
+
+        <div class="support-container">
+
+            <div class="support-content">
+
+                <div class="support-icon">♡</div>
+
+                <h3>Every Little Support Matters!</h3>
+
+                <p>
+                    Every contribution is optional and appreciated.
+                    Thank you for helping our little fan project grow!
+                </p>
+
+                <p class="support-thankyou">
+                    Made possible by the love of our community. 🌷
+                </p>
+
+            </div>
+
+            <div class="support-qr">
+
+                <h3>Scan to Support ♡</h3>
+<img
+    src="./New folder/gotymeqr.jfif"
+    alt="GoTyme QR Code"
+    class="support-qr-image"
+>
+                <img
+                    src="./New folder/gotyme-qr.png"
+                    alt="Support QR code"
+                    class="support-qr-image"
+                >
+
+                <p>
+                    Scan using a supported payment application.
+                </p>
+
+                <span class="qr-note">
+                    Optional support • Thank you for your kindness!
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <a href="#home" class="logo">NATHLEE<span>♡</span></a>
+
+    <p>Made with love by fans, for fans. 💚💗</p>
+
+    <small>
+        Unofficial fan-made website. Not affiliated with Nathan or Gehlee.
+    </small>
+
+    <p class="copyright">© 2026 NathLee Universe</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

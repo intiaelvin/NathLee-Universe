@@ -1,0 +1,330 @@
+
+:root {
+    --green: #789878;
+    --dark-green: #35563e;
+    --light-green: #e8f0e5;
+    --pink: #efb7c5;
+    --light-pink: #fff0f3;
+    --cream: #fffaf5;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, var(--light-green), var(--light-pink));
+    min-height: 100vh;
+    color: var(--dark-green);
+}
+
+header {
+    text-align: center;
+    padding: 35px 20px 25px;
+    position: relative;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #617b64;
+    font-size: 0.95rem;
+}
+
+.back-button {
+    position: absolute;
+    left: 25px;
+    top: 30px;
+    text-decoration: none;
+    color: var(--dark-green);
+    background: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.game-container {
+    width: min(95%, 750px);
+    margin: 0 auto;
+    padding-bottom: 30px;
+}
+
+.game-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.info-card {
+    background: white;
+    padding: 16px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(53, 86, 62, 0.08);
+}
+
+.info-card span {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 7px;
+}
+
+.info-card strong {
+    font-size: 1.5rem;
+}
+
+.game-panel {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 28px 20px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(53, 86, 62, 0.10);
+}
+
+.game-panel h2 {
+    margin-bottom: 20px;
+    color: var(--dark-green);
+}
+
+.word-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.word-item {
+    background: var(--light-pink);
+    color: #92566a;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.word-item.found {
+    background: var(--light-green);
+    color: var(--dark-green);
+    text-decoration: line-through;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 5px;
+    max-width: 490px;
+    margin: 0 auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.letter {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-green);
+    color: var(--dark-green);
+    border: 2px solid transparent;
+    border-radius: 9px;
+    font-size: clamp(0.8rem, 3vw, 1.2rem);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+.letter.selected {
+    background: var(--pink);
+    border-color: #d88fa3;
+    color: #713d50;
+}
+
+.letter.found-letter {
+    background: #b7d4ae;
+    border-color: var(--green);
+}
+
+#message {
+    margin: 22px 0;
+    min-height: 22px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.game-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.game-buttons button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#hintButton {
+    background: var(--pink);
+    color: #713d50;
+}
+
+#restartButton {
+    background: var(--green);
+    color: white;
+}
+
+.next-level-button {
+    background: var(--dark-green);
+    color: white;
+}
+
+.game-buttons button:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.footer-text {
+    text-align: center;
+    padding: 25px 10px;
+    color: #718b72;
+    font-size: 0.85rem;
+}
+
+/* NATHAN TIMEOUT SURPRISE */
+
+.timeout-reaction {
+    margin: 25px auto;
+    padding: 22px;
+    max-width: 380px;
+    background: var(--light-pink);
+    border: 3px solid var(--pink);
+    border-radius: 25px;
+    text-align: center;
+    animation: nathanPop 0.6s ease-out;
+}
+
+.timeout-reaction[hidden] {
+    display: none;
+}
+
+.timeout-reaction img {
+    width: 100%;
+    max-width: 230px;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 18px;
+    animation: nathanBounce 1s ease-in-out infinite alternate;
+}
+
+.reaction-bubble {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 14px 20px;
+    background: white;
+    color: #92566a;
+    border-radius: 20px;
+    font-size: 1.35rem;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.timeout-reaction p {
+    margin: 8px 0 15px;
+    font-weight: bold;
+    color: var(--dark-green);
+}
+
+#retryButton {
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#retryButton:hover {
+    background: var(--dark-green);
+    transform: translateY(-3px);
+}
+
+@keyframes nathanPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    70% {
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes nathanBounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-8px);
+    }
+}
+
+@media (max-width: 550px) {
+    header {
+        padding-top: 85px;
+    }
+
+    header h1 {
+        font-size: 1.65rem;
+    }
+
+    .back-button {
+        left: 50%;
+        transform: translateX(-50%);
+        top: 20px;
+    }
+
+    .game-panel {
+        padding: 22px 12px;
+    }
+
+    .game-board {
+        gap: 3px;
+    }
+
+    .letter {
+        border-radius: 6px;
+    }
+
+    .game-buttons button {
+        padding: 11px 17px;
+    }
+
+    .timeout-reaction {
+        padding: 16px;
+    }
+}

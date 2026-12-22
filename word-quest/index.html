@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NathLee Word Quest</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .certificate-section {
+            display: none;
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 25px;
+            text-align: center;
+            background: #fffaf5;
+            border: 2px solid #789878;
+            border-radius: 20px;
+        }
+
+        .certificate-section h2 {
+            color: #35563e;
+            margin-bottom: 15px;
+        }
+
+        .certificate-section input {
+            width: 100%;
+            max-width: 350px;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #789878;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .certificate-section button {
+            padding: 12px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #35563e;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .certificate {
+            display: none;
+            margin-top: 25px;
+            padding: 35px 20px;
+            border: 8px double #789878;
+            background: #fffaf5;
+            color: #35563e;
+        }
+
+        .certificate h1 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin: 20px 0;
+            color: #35563e;
+        }
+
+        .certificate .winner-name {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            color: #b58a35;
+            margin: 25px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .certificate p {
+            line-height: 1.8;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #certificate,
+            #certificate * {
+                visibility: visible;
+            }
+
+            #certificate {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 45px 20px;
+                box-sizing: border-box;
+            }
+
+            @page {
+                size: landscape;
+                margin: 12mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="../index.html" class="back-button">← Back</a>
+        <h1>🌸 NathLee Word Quest</h1>
+        <p>Find the hidden words, collect points, and unlock new levels!</p>
+    </header>
+
+    <main class="game-container">
+
+        <section class="game-info">
+            <div class="info-card">
+                <span>⭐ Score</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="info-card">
+                <span>💗 Level</span>
+                <strong id="level">1</strong>
+            </div>
+
+            <div class="info-card">
+                <span>⏱️ Time</span>
+                <strong id="timer">90</strong>
+            </div>
+        </section>
+
+        <section class="game-panel">
+            <h2>Find These Words!</h2>
+
+            <div id="wordList" class="word-list"></div>
+
+            <div id="gameBoard" class="game-board"></div>
+
+            <p id="message">Select letters to find a hidden word!</p>
+            <div id="timeoutReaction" class="timeout-reaction" hidden>
+    <img src="nathan-reaction.png" alt="Nathan reaction">
+
+    <div class="reaction-bubble">
+        ARAY KO PO! 😭
+    </div>
+
+    <p>Oops! Time ran out. Can you try again?</p>
+
+    <button id="retryButton" type="button">
+        Try Again 💗
+    </button>
+</div>
+
+            <div class="game-buttons">
+                <button id="hintButton">💡 Hint</button>
+                <button id="restartButton">🔄 Restart</button>
+            </div>
+        </section>
+
+        <section class="certificate-section" id="certificateSection">
+
+            <h2>🏆 Congratulations, Word Quest Champion!</h2>
+
+            <p>
+                You've successfully completed all 10 levels of
+                NathLee Word Quest!
+            </p>
+
+            <p>Enter your name to receive your special certificate.</p>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your name"
+                maxlength="40"
+                autocomplete="name"
+            >
+
+            <br>
+
+            <button id="generateCertificate">
+                Generate My Certificate ♡
+            </button>
+
+            <div class="certificate" id="certificate">
+
+                <p>🌸 NATHLEE UNIVERSE PRESENTS 🌸</p>
+
+                <h1>Certificate of Achievement</h1>
+
+                <p>This certificate is proudly awarded to</p>
+
+                <div class="winner-name" id="certificateName">
+                    Player Name
+                </div>
+
+                <p>
+                    For successfully completing all 10 levels
+                    of NathLee Word Quest.
+                </p>
+
+                <h2>🏆 NATHLEE WORD QUEST CHAMPION 🏆</h2>
+
+                <p>
+                    Your dedication and determination have made
+                    you a true Word Quest Champion!
+                </p>
+
+                <p id="certificateDate"></p>
+
+                <p>
+                    Made with 💗 for NathLee fans
+                </p>
+
+                <small>
+                    Unofficial fan-made achievement certificate.
+                </small>
+
+            </div>
+
+            <button id="downloadCertificate" style="display:none;">
+                🖨️ Download Certificate as PDF
+            </button>
+
+        </section>
+
+        <p class="footer-text">Made with 💗 for NathLee fans</p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+        const gameMessage = document.getElementById("message");
+        const certificateSection =
+            document.getElementById("certificateSection");
+
+        const observer = new MutationObserver(function () {
+            if (
+                gameMessage.textContent.includes(
+                    "conquered all 10 NathLee Word Quest levels"
+                )
+            ) {
+                certificateSection.style.display = "block";
+
+                certificateSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+        });
+
+        observer.observe(gameMessage, {
+            childList: true,
+            characterData: true,
+            subtree: true
+        });
+
+        document.getElementById("generateCertificate")
+            .addEventListener("click", function () {
+
+                const name = document
+                    .getElementById("playerName")
+                    .value.trim();
+
+                if (!name) {
+                    alert("Please enter your name first!");
+                    return;
+                }
+
+                document.getElementById("certificateName")
+                    .textContent = name;
+
+                document.getElementById("certificateDate")
+                    .textContent = "Completed on: " +
+                    new Date().toLocaleDateString();
+
+                document.getElementById("certificate").style.display =
+                    "block";
+
+                document.getElementById("downloadCertificate")
+                    .style.display = "inline-block";
+            });
+
+        document.getElementById("downloadCertificate")
+            .addEventListener("click", function () {
+                window.print();
+            });
+    </script>
+
+</body>
+</html>
