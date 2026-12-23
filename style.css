@@ -889,3 +889,255 @@ footer small {
         font-size: 2rem;
     }
 }
+
+/* FAN PHOTO WALL */
+
+.photo-wall-section {
+    padding: 90px 8%;
+    background: linear-gradient(135deg, var(--light-green), var(--light-pink));
+    text-align: center;
+}
+
+.photo-wall-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.photo-wall-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--dark-green);
+    margin: 15px 0;
+}
+
+.photo-wall-heading p {
+    color: var(--text);
+    line-height: 1.8;
+}
+
+.photo-upload-container {
+    max-width: 600px;
+    margin: 0 auto 65px;
+}
+
+.photo-upload-form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 13px;
+    background: var(--cream);
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(53, 86, 62, 0.08);
+}
+
+.photo-upload-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--dark-green);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.photo-upload-form label {
+    color: var(--dark-green);
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.photo-upload-form input,
+.photo-upload-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e5dce0;
+    border-radius: 10px;
+    font-family: inherit;
+    color: var(--dark-green);
+    background: white;
+    outline: none;
+}
+
+.photo-upload-form input:focus,
+.photo-upload-form textarea:focus {
+    border-color: var(--green);
+}
+
+.photo-upload-form input[type="file"] {
+    padding: 12px;
+    background: var(--light-pink);
+    cursor: pointer;
+}
+
+.photo-upload-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.photo-upload-note {
+    color: #777;
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.photo-upload-form button {
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--dark-green);
+    color: white;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.photo-upload-form button:hover {
+    background: var(--green);
+}
+
+.photo-upload-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#photoUploadStatus {
+    min-height: 20px;
+    color: var(--dark-green);
+    font-size: 0.9rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.photo-gallery-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.photo-gallery-heading {
+    margin-bottom: 30px;
+}
+
+.photo-gallery-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--dark-green);
+    margin-bottom: 10px;
+}
+
+.photo-gallery-heading p {
+    color: var(--text);
+}
+
+.fan-photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    text-align: left;
+}
+
+.fan-photo-card {
+    background: var(--cream);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(53, 86, 62, 0.09);
+    transition: 0.3s;
+}
+
+.fan-photo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(53, 86, 62, 0.14);
+}
+
+.fan-photo-card > img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    background: var(--light-pink);
+}
+
+.fan-photo-card > img.photo-load-error {
+    object-fit: contain;
+    padding: 25px;
+}
+
+.fan-photo-details {
+    padding: 20px;
+}
+
+.fan-photo-details h4 {
+    color: var(--dark-green);
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.fan-photo-details p {
+    color: var(--text);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    margin-bottom: 12px;
+}
+
+.fan-photo-details small {
+    color: var(--green);
+    font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+    .fan-photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .photo-wall-section {
+        padding: 70px 6%;
+    }
+
+    .photo-upload-form {
+        padding: 25px 20px;
+    }
+
+    .fan-photo-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .fan-photo-card > img {
+        height: 280px;
+    }
+}
+.game-cards {
+    display: contents;
+}
+
+/* NATHLEE GAME SELECTION */
+
+.games-section {
+    padding: 90px 8%;
+    background: #fffaf2;
+    scroll-margin-top: 80px;
+}
+
+.game-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 850px;
+    margin: 35px auto 0;
+}
+
+.game-choice-grid .feature-card {
+    display: block;
+    text-decoration: none;
+}
+
+.game-choice-grid .feature-card:hover {
+    transform: translateY(-7px);
+}
+
+@media (max-width: 650px) {
+    .game-choice-grid {
+        grid-template-columns: 1fr;
+    }
+}

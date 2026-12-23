@@ -45,9 +45,19 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // COMMUNITY INITIALIZATION
+    // SUPABASE INITIALIZATION
+
+    if (window.supabase) {
+        supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+    }
+
+    // INITIALIZE FEATURES
 
     initializeCommunity();
+    initializePhotoWall();
 });
 
 // NATHAN AND GEHLEE DESCRIPTIONS
@@ -120,16 +130,11 @@ function initializeCommunity() {
 
     if (!form || !messagesContainer) return;
 
-    if (!window.supabase) {
+    if (!supabaseClient) {
         messagesContainer.textContent =
             "Supabase could not load. Please check your connection.";
         return;
     }
-
-    supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-    );
 
     loadCommunityMessages();
 
@@ -196,6 +201,7 @@ async function loadCommunityMessages() {
         const { data, error } = await supabaseClient
             .from("community_messages")
             .select("id, fan_name, message, created_at")
+            .is("photo_url", null)
             .order("created_at", { ascending: false })
             .limit(50);
 
@@ -234,5 +240,208 @@ async function loadCommunityMessages() {
         console.error("Community loading error:", error);
         messagesContainer.textContent =
             "Unable to load fan messages. Please refresh the page.";
+    }
+}
+
+// FAN PHOTO WALL
+
+function initializePhotoWall() {
+
+    const form = document.getElementById("photoUploadForm");
+    const gallery = document.getElementById("fanPhotoGallery");
+    const status = document.getElementById("photoUploadStatus");
+
+    if (!form || !gallery) return;
+
+    if (!supabaseClient) {
+        gallery.textContent =
+            "Supabase could not load. Please check your connection.";
+        return;
+    }
+
+    loadFanPhotos();
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const nameInput = document.getElementById("photoFanName");
+        const captionInput = document.getElementById("photoCaption");
+        const photoInput = document.getElementById("fanPhoto");
+        const submitButton = document.getElementById("photoUploadButton");
+
+        const fanName = nameInput.value.trim();
+        const caption = captionInput.value.trim();
+        const photo = photoInput.files[0];
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
+        ];
+
+        if (!fanName || !caption || !photo) {
+            status.textContent = "Please complete all fields and choose a photo.";
+            return;
+        }
+
+        if (fanName.length > 30 || caption.length > 300) {
+            status.textContent = "Your name or caption is too long.";
+            return;
+        }
+
+        if (!allowedTypes.includes(photo.type)) {
+            status.textContent =
+                "Please choose a JPG, PNG, WEBP, or GIF image.";
+            return;
+        }
+
+        if (photo.size > 50 * 1024 * 1024) {
+    status.textContent =
+        "Your photo is too large. Maximum size is 50 MB.";
+    return;
+}
+
+        submitButton.disabled = true;
+        status.textContent = "Uploading your photo... Please wait.";
+
+        let uploadedFilePath = null;
+
+        try {
+
+            const fileExtension = photo.type === "image/jpeg"
+                ? "jpg"
+                : photo.type.split("/")[1];
+
+            const fileName =
+                `${Date.now()}-${crypto.randomUUID()}.${fileExtension}`;
+
+            uploadedFilePath = fileName;
+
+            const { error: uploadError } = await supabaseClient
+                .storage
+                .from("fan-photos")
+                .upload(fileName, photo, {
+                    contentType: photo.type,
+                    upsert: false
+                });
+
+            if (uploadError) throw uploadError;
+
+            const { data: publicData } = supabaseClient
+                .storage
+                .from("fan-photos")
+                .getPublicUrl(fileName);
+
+            const photoUrl = publicData.publicUrl;
+
+            const { error: insertError } = await supabaseClient
+                .from("community_messages")
+                .insert({
+                    fan_name: fanName,
+                    message: caption,
+                    photo_url: photoUrl
+                });
+
+            if (insertError) {
+                await supabaseClient
+                    .storage
+                    .from("fan-photos")
+                    .remove([uploadedFilePath]);
+
+                throw insertError;
+            }
+
+            form.reset();
+
+            status.textContent =
+                "Your photo has been shared successfully! 💚💗";
+
+            await loadFanPhotos();
+
+        } catch (error) {
+            console.error("Photo upload error:", error);
+
+            status.textContent =
+                error.message || "Unable to upload your photo. Please try again.";
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+}
+
+// LOAD FAN PHOTOS
+
+async function loadFanPhotos() {
+
+    const gallery = document.getElementById("fanPhotoGallery");
+
+    if (!supabaseClient || !gallery) return;
+
+    gallery.textContent = "Loading fan photos...";
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("community_messages")
+            .select("id, fan_name, message, photo_url, created_at")
+            .not("photo_url", "is", null)
+            .order("created_at", { ascending: false })
+            .limit(60);
+
+        if (error) throw error;
+
+        gallery.replaceChildren();
+
+        if (!data || data.length === 0) {
+            gallery.textContent =
+                "No fan photos yet. Be the first to share a memory! 🌷";
+            return;
+        }
+
+        data.forEach(function (item) {
+
+            const card = document.createElement("article");
+            card.className = "fan-photo-card";
+
+            const image = document.createElement("img");
+            image.src = item.photo_url;
+            image.alt = "Photo shared by " + item.fan_name;
+            image.loading = "lazy";
+
+            image.addEventListener("error", function () {
+                image.alt = "Photo could not be loaded";
+                image.classList.add("photo-load-error");
+            });
+
+            const details = document.createElement("div");
+            details.className = "fan-photo-details";
+
+            const name = document.createElement("h4");
+            name.textContent = item.fan_name;
+
+            const caption = document.createElement("p");
+            caption.textContent = item.message;
+
+            const date = document.createElement("small");
+            date.textContent =
+                new Date(item.created_at).toLocaleDateString();
+
+            details.appendChild(name);
+            details.appendChild(caption);
+            details.appendChild(date);
+
+            card.appendChild(image);
+            card.appendChild(details);
+
+            gallery.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Fan photo loading error:", error);
+
+        gallery.textContent =
+            "Unable to load fan photos. Please refresh the page.";
     }
 }

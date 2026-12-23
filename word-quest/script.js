@@ -18,13 +18,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     timeoutReaction.innerHTML = `
         <img src="nathan2.jpg.jpg" alt="Nathan reaction">
-
         <div class="reaction-bubble">
             ARAY KO PO! 😭
         </div>
-
         <p>Oops! Time ran out. Can you try again?</p>
-
         <button id="retryButton" type="button">
             Try Again 💗
         </button>
@@ -36,71 +33,71 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const levels = [
         {
-            size: 12,
-            time: 90,
-            hints: 2,
+            size: 8,
+            time: 150,
+            hints: 3,
             words: ["NATHAN", "GEHLEE", "NATHLEE", "BLOOM", "GARDEN"]
         },
         {
-            size: 12,
-            time: 90,
-            hints: 2,
+            size: 8,
+            time: 150,
+            hints: 3,
             words: ["MEMORY", "FOREVER", "FLOWERS", "SMILING", "HEARTS"]
         },
         {
-            size: 12,
-            time: 90,
-            hints: 2,
+            size: 8,
+            time: 150,
+            hints: 3,
             words: ["GARCIA", "DANGCA", "SUPPORT", "RAINBOW", "UNIS"]
         },
         {
-            size: 15,
-            time: 75,
-            hints: 2,
-            words: ["NATHAN", "GEHLEE", "PICTURES", "FANCLUB", "HAPPINESS"]
+            size: 10,
+            time: 180,
+            hints: 3,
+            words: ["BROTHER", "PINOY", "PICTURES", "FANCLUB", "HAPPINESS"]
         },
         {
-            size: 15,
-            time: 75,
-            hints: 2,
+            size: 10,
+            time: 180,
+            hints: 3,
             words: ["MEMORIES", "BUTTERFLY", "SUNSHINE", "FRIENDSHIP", "BLOSSOMS"]
         },
         {
-            size: 15,
-            time: 75,
-            hints: 2,
+            size: 10,
+            time: 180,
+            hints: 3,
             words: ["APPRECIATE", "UNIVERSE", "TOGETHER", "DREAMLAND", "CELEBRATE"]
         },
         {
-            size: 18,
-            time: 60,
-            hints: 1,
-            words: ["NATHLEE", "GEHLEE", "NATHAN", "ADVENTURE", "HEARTFELT"]
+            size: 12,
+            time: 210,
+            hints: 2,
+            words: ["BUNNY", "PRINCESS", "GENGSTA", "ADVENTURE", "HEARTFELT"]
         },
         {
-            size: 18,
-            time: 60,
-            hints: 1,
+            size: 12,
+            time: 210,
+            hints: 2,
             words: ["DETERMINATION", "CELEBRATION", "MEMORABLE", "APPRECIATION", "HIGHLIGHTS"]
         },
         {
-            size: 18,
-            time: 60,
-            hints: 1,
+            size: 12,
+            time: 210,
+            hints: 2,
             words: ["UNFORGETTABLE", "INSPIRATION", "HAPPINESS", "DISCOVERY", "CHALLENGE"]
         },
         {
-            size: 18,
-            time: 45,
-            hints: 0,
+            size: 14,
+            time: 240,
+            hints: 2,
             words: ["APPRECIATION", "UNFORGETTABLE", "DETERMINATION", "CELEBRATION", "INSPIRATION"]
         }
     ];
 
     let level = 1;
     let score = 0;
-    let timeLeft = 90;
-    let hintsRemaining = 2;
+    let timeLeft = 150;
+    let hintsRemaining = 3;
     let timer = null;
     let letters = [];
     let placements = [];

@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NathLee Memory Match</title>
+    <link rel="stylesheet" href="matching.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="top-header">
+        <a href="index.html" class="back-link">← Back to NathLee Universe</a>
+        <span class="header-title">NathLee Universe 💗</span>
+    </header>
+
+    <main class="game-container">
+
+        <section class="intro">
+            <span class="eyebrow">A LITTLE MEMORY GAME</span>
+            <h1>NathLee Memory Match</h1>
+            <p>Find the matching photos of Nathan and Gehlee!</p>
+        </section>
+
+        <section class="game-panel">
+
+            <div class="difficulty-area">
+                <label for="difficulty">Choose your difficulty</label>
+                <select id="difficulty">
+                    <option value="easy">Easy · 4 pairs</option>
+                    <option value="medium">Medium · 6 pairs</option>
+                    <option value="hard">Hard · 8 pairs</option>
+                    <option value="expert">Expert · 10 pairs</option>
+                </select>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-label">TIME</span>
+                    <strong id="timer">00:00</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">MOVES</span>
+                    <strong id="moves">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">MATCHED</span>
+                    <strong id="matched">0 / 4</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">SCORE</span>
+                    <strong id="score">0</strong>
+                </div>
+            </div>
+
+            <p id="game-message" class="game-message">Find two matching pictures to begin! 💗</p>
+
+            <div id="game-board" class="game-board"></div>
+
+            <button id="restart-button" class="restart-button">↻ Restart Game</button>
+
+        </section>
+
+        <p class="game-note">Made with love for NathLee fans ♡</p>
+
+    </main>
+
+    <div id="win-screen" class="win-screen hidden">
+        <div class="win-card">
+            <div class="win-heart">💗</div>
+            <span class="eyebrow">YOU DID IT!</span>
+            <h2>Perfect Match!</h2>
+            <p>You found all the matching NathLee pictures!</p>
+
+            <div class="win-results">
+                <div>
+                    <span>TIME</span>
+                    <strong id="final-time">00:00</strong>
+                </div>
+                <div>
+                    <span>MOVES</span>
+                    <strong id="final-moves">0</strong>
+                </div>
+                <div>
+                    <span>SCORE</span>
+                    <strong id="final-score">0</strong>
+                </div>
+            </div>
+
+            <button id="play-again-button" class="restart-button">Play Again 💚</button>
+            <a href="index.html" class="home-link">Back to NathLee Universe</a>
+        </div>
+    </div>
+
+    <script src="matching.js"></script>
+</body>
+</html>
